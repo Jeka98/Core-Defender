@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HeroSkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/HeroSkillData.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://entities/hero/hero_placeholder.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"swift_step"
+display_name = "Стремительный шаг"
+description = "+15% скорости атаки героя (пассив)"
+icon = ExtResource("2_icon")
+rarity = &"RARE"
+skill_type = &"PASSIVE"
+cooldown = 0.0
+damage = 0

@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://bauxtower00001"]
+
+[ext_resource type="Script" path="res://entities/auxiliary_towers/basic_aux_tower.gd" id="1_tower"]
+[ext_resource type="PackedScene" uid="uid://cattackrangevfx1" path="res://entities/vfx/attack_range_indicator.tscn" id="2_range_indicator"]
+[ext_resource type="Texture2D" path="res://entities/auxiliary_towers/aux_tower_placeholder.svg" id="3_texture"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blocker"]
+radius = 26.0
+
+[node name="BasicAuxTower" type="Node2D"]
+script = ExtResource("1_tower")
+
+[node name="TowerBlocker" type="StaticBody2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerBlocker"]
+shape = SubResource("CircleShape2D_blocker")
+
+[node name="NavObstacle" type="NavigationObstacle2D" parent="."]
+unique_name_in_owner = true
+radius = 26.0
+
+[node name="AttackRangeIndicator" parent="." instance=ExtResource("2_range_indicator")]
+unique_name_in_owner = true
+visible = false
+draw_z_index = 1
+ring_color = Color(0.55, 1, 0.62, 0.42)
+fill_color = Color(0.45, 0.95, 0.55, 0.09)
+
+[node name="TowerSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+z_index = 2
+texture = ExtResource("3_texture")
+
+[node name="PickupArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="AttackTimer" type="Timer" parent="."]
+unique_name_in_owner = true

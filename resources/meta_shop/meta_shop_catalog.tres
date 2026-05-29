@@ -1,0 +1,206 @@
+[gd_resource type="Resource" script_class="MetaShopCatalog" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/meta_shop/MetaShopCatalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://resources/meta_shop/MetaShopEntry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="entry_attack_coil"]
+script = ExtResource("2_entry")
+entry_id = &"shop_attack_coil"
+category = 0
+unlock_id = &"test_attack_coil"
+display_name = "Катушка атаки"
+description = "Разблокирует модуль для пула выбора между волнами."
+cost = 40
+
+[sub_resource type="Resource" id="entry_defensive_shell"]
+script = ExtResource("2_entry")
+entry_id = &"shop_defensive_shell"
+category = 0
+unlock_id = &"test_defensive_shell"
+display_name = "Защитная оболочка"
+description = "Усиленная защита ядра."
+cost = 55
+
+[sub_resource type="Resource" id="entry_barrier"]
+script = ExtResource("2_entry")
+entry_id = &"shop_barrier_node"
+category = 0
+unlock_id = &"test_barrier_node"
+display_name = "Барьерный узел"
+description = "Дополнительный DEFENSE-модуль."
+cost = 35
+
+[sub_resource type="Resource" id="entry_economy"]
+script = ExtResource("2_entry")
+entry_id = &"shop_economy_core"
+category = 0
+unlock_id = &"test_economy_core"
+display_name = "Эконом-ядро"
+description = "Больше эссенции за забег."
+cost = 50
+
+[sub_resource type="Resource" id="entry_overcharge"]
+script = ExtResource("2_entry")
+entry_id = &"shop_overcharge"
+category = 0
+unlock_id = &"test_overcharge"
+display_name = "Реле перегрузки"
+description = "Ускорение атаки ядра и героя."
+cost = 70
+
+[sub_resource type="Resource" id="entry_legendary"]
+script = ExtResource("2_entry")
+entry_id = &"shop_legendary_rift"
+category = 0
+unlock_id = &"test_legendary_rift"
+display_name = "Легендарный разлом"
+description = "Редкий легендарный модуль."
+cost = 120
+
+[sub_resource type="Resource" id="entry_plasma"]
+script = ExtResource("2_entry")
+entry_id = &"shop_plasma_lance"
+category = 0
+unlock_id = &"plasma_lance"
+display_name = "Плазменное копьё"
+description = "Цепная молния и урон ядра."
+cost = 65
+
+[sub_resource type="Resource" id="entry_frost"]
+script = ExtResource("2_entry")
+entry_id = &"shop_frost_prism"
+category = 0
+unlock_id = &"frost_prism"
+display_name = "Ледяная призма"
+description = "Защита и синергии chill."
+cost = 60
+
+[sub_resource type="Resource" id="entry_solar"]
+script = ExtResource("2_entry")
+entry_id = &"shop_solar_flare"
+category = 0
+unlock_id = &"solar_flare"
+display_name = "Солнечная вспышка"
+description = "Жар и скорость атаки."
+cost = 75
+
+[sub_resource type="Resource" id="entry_void"]
+script = ExtResource("2_entry")
+entry_id = &"shop_void_anchor"
+category = 0
+unlock_id = &"void_anchor"
+display_name = "Якорь пустоты"
+description = "Макс. HP и защита."
+cost = 80
+
+[sub_resource type="Resource" id="entry_harvester"]
+script = ExtResource("2_entry")
+entry_id = &"shop_essence_harvester"
+category = 0
+unlock_id = &"essence_harvester"
+display_name = "Сборщик эссенции"
+description = "Активный всплеск эссенции."
+cost = 70
+
+[sub_resource type="Resource" id="entry_matrix"]
+script = ExtResource("2_entry")
+entry_id = &"shop_overclock_matrix"
+category = 0
+unlock_id = &"overclock_matrix"
+display_name = "Матрица разгона"
+description = "Ускорение ядра и героя."
+cost = 85
+
+[sub_resource type="Resource" id="entry_arc"]
+script = ExtResource("2_entry")
+entry_id = &"shop_arc_capacitor"
+category = 0
+unlock_id = &"arc_capacitor"
+display_name = "Дуговой конденсатор"
+description = "Цепные разряды Теслы."
+cost = 90
+
+[sub_resource type="Resource" id="entry_gravity"]
+script = ExtResource("2_entry")
+entry_id = &"shop_gravity_well"
+category = 0
+unlock_id = &"gravity_well"
+display_name = "Гравитационный колодец"
+description = "Импульсная nova по врагам."
+cost = 95
+
+[sub_resource type="Resource" id="entry_magma"]
+script = ExtResource("2_entry")
+entry_id = &"shop_magma_core"
+category = 0
+unlock_id = &"magma_core"
+display_name = "Магмовое ядро"
+description = "Легендарная nova."
+cost = 140
+
+[sub_resource type="Resource" id="entry_quantum"]
+script = ExtResource("2_entry")
+entry_id = &"shop_quantum_splitter"
+category = 0
+unlock_id = &"quantum_splitter"
+display_name = "Квантовый расщепитель"
+description = "Урон ядра и героя."
+cost = 100
+
+[sub_resource type="Resource" id="entry_chrono"]
+script = ExtResource("2_entry")
+entry_id = &"shop_chronometer"
+category = 0
+unlock_id = &"chronometer"
+display_name = "Хронометр"
+description = "Скорость атаки ядра."
+cost = 55
+
+[sub_resource type="Resource" id="entry_shield"]
+script = ExtResource("2_entry")
+entry_id = &"shop_shield_swarm"
+category = 0
+unlock_id = &"shield_swarm"
+display_name = "Рой щитов"
+description = "HP и защита."
+cost = 65
+
+[sub_resource type="Resource" id="entry_aux"]
+script = ExtResource("2_entry")
+entry_id = &"shop_basic_aux"
+category = 1
+unlock_id = &"basic_aux"
+display_name = "Базовая турель"
+description = "Разблокирует вспомогательную турель для развёртывания."
+cost = 60
+
+[sub_resource type="Resource" id="entry_cryo"]
+script = ExtResource("2_entry")
+entry_id = &"shop_aux_cryo"
+category = 1
+unlock_id = &"aux_cryo_turret"
+display_name = "Крио-турель"
+description = "Замедляющие выстрелы."
+cost = 75
+
+[sub_resource type="Resource" id="entry_mortar"]
+script = ExtResource("2_entry")
+entry_id = &"shop_aux_mortar"
+category = 1
+unlock_id = &"aux_mortar_pod"
+display_name = "Мортира"
+description = "AoE-урон по области."
+cost = 85
+
+[sub_resource type="Resource" id="entry_sniper"]
+script = ExtResource("2_entry")
+entry_id = &"shop_aux_sniper"
+category = 1
+unlock_id = &"aux_sniper_node"
+display_name = "Снайперский узел"
+description = "Дальний одиночный урон."
+cost = 95
+
+[resource]
+script = ExtResource("1_cat")
+entries = Array[Resource]([SubResource("entry_attack_coil"), SubResource("entry_defensive_shell"), SubResource("entry_barrier"), SubResource("entry_economy"), SubResource("entry_overcharge"), SubResource("entry_legendary"), SubResource("entry_plasma"), SubResource("entry_frost"), SubResource("entry_solar"), SubResource("entry_void"), SubResource("entry_harvester"), SubResource("entry_matrix"), SubResource("entry_arc"), SubResource("entry_gravity"), SubResource("entry_magma"), SubResource("entry_quantum"), SubResource("entry_chrono"), SubResource("entry_shield"), SubResource("entry_aux"), SubResource("entry_cryo"), SubResource("entry_mortar"), SubResource("entry_sniper")])

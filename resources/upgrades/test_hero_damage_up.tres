@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/upgrades/UpgradeData.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"hero_damage_up"
+display_name = "Острые патроны"
+description = "+20% урона героя на весь забег"
+rarity = &"COMMON"
+category = &"HERO_STAT"
+effect_id = &"hero_damage"
+value = 20.0
+is_percentage = true
+max_stacks = 5

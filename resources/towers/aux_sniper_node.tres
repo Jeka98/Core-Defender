@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AuxiliaryTowerData" format=3 uid="uid://c1kgahgvdl1fw"]
+
+[ext_resource type="Script" uid="uid://cw5aj4wt3ptw0" path="res://resources/towers/AuxiliaryTowerData.gd" id="1_data"]
+[ext_resource type="Resource" path="res://resources/projectiles/proj_sniper_slug.tres" id="2_proj"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"aux_sniper_node"
+display_name = "Снайперский узел"
+description = "Высокий урон на дистанции"
+essence_cost = 25
+attack_damage = 14
+attack_interval = 1.8
+attack_range = 340
+projectile_data = ExtResource("2_proj")
+tower_tint = Color(0.9, 0.75, 1, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AuxiliaryTowerData" format=3 uid="uid://dyojk6jg2qfgt"]
+
+[ext_resource type="Script" uid="uid://cw5aj4wt3ptw0" path="res://resources/towers/AuxiliaryTowerData.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://cecq10psl3xov" path="res://entities/auxiliary_towers/aux_tower_placeholder.svg" id="2_icon"]
+[ext_resource type="Resource" path="res://resources/projectiles/proj_aux_basic.tres" id="3_proj"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"basic_aux"
+display_name = "Базовая турель"
+description = "Универсальная защита периметра"
+icon = ExtResource("2_icon")
+essence_cost = 10
+projectile_data = ExtResource("3_proj")

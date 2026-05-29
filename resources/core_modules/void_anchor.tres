@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://03dsulvefbee"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"core_max_hp"
+value = 120
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("2_mod")
+stat_name = &"core_defense"
+value = 12
+is_percentage = true
+
+[resource]
+script = ExtResource("1_data")
+id = &"void_anchor"
+display_name = "Void Anchor"
+description = "Void-tuned hull reinforcement."
+rarity = &"EPIC"
+category = &"DEFENSE"
+tags = Array[StringName]([&"void", &"defense"])
+visual_tint = Color(0.65, 0.55, 0.95, 1)
+visual_scale = 1.05
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0"), SubResource("mod_1")])

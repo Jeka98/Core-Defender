@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="WaveSpawnTable" format=3 uid="uid://cggxicvhhss01"]
+
+[ext_resource type="Script" uid="uid://dndcnu4swdadw" path="res://resources/waves/WaveSpawnTable.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://cu7w2wuu2q1c8" path="res://resources/waves/WaveSpawnEntry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="entry_0"]
+script = ExtResource("2_entry")
+enemy_id = &"grunt_standard"
+weight = 5.0
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("2_entry")
+enemy_id = &"grunt_swift"
+weight = 2.0
+min_wave = 2
+
+[sub_resource type="Resource" id="entry_2"]
+script = ExtResource("2_entry")
+enemy_id = &"brute_titan"
+weight = 1.2
+min_wave = 3
+
+[sub_resource type="Resource" id="entry_3"]
+script = ExtResource("2_entry")
+enemy_id = &"specter_wing"
+weight = 1.5
+min_wave = 4
+
+[sub_resource type="Resource" id="entry_4"]
+script = ExtResource("2_entry")
+enemy_id = &"brood_spawner"
+weight = 0.8
+min_wave = 5
+
+[sub_resource type="Resource" id="entry_5"]
+script = ExtResource("2_entry")
+enemy_id = &"void_elite"
+weight = 0.6
+min_wave = 6
+
+[resource]
+script = ExtResource("1_table")
+entries = Array[ExtResource("2_entry")]([SubResource("entry_0"), SubResource("entry_1"), SubResource("entry_2"), SubResource("entry_3"), SubResource("entry_4"), SubResource("entry_5")])

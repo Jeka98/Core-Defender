@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/EnemyData.gd" id="1_enemy_data"]
+
+[resource]
+script = ExtResource("1_enemy_data")
+id = &"test_grunt"
+display_name = "Test Grunt"
+description = "Phase 2 Gate test enemy."
+health = 20
+speed = 90.0
+damage = 5
+essence_value = 2
+contact_damage_interval = 1.0

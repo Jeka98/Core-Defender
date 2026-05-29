@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3]
+
+[ext_resource type="Script" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_defense_flat"]
+script = ExtResource("2_mod")
+stat_name = &"core_defense"
+value = 5.0
+
+[resource]
+script = ExtResource("1_data")
+id = &"test_barrier_node"
+display_name = "Barrier Node"
+description = "Secondary shield emitter. +5 flat core defense."
+category = &"DEFENSE"
+essence_cost = 20
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_defense_flat")])

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cxn4dycejbwjv"]
+
+[ext_resource type="Script" uid="uid://bpny885mi8nfb" path="res://main.gd" id="1_main"]
+[ext_resource type="TileSet" uid="uid://lwprq68dwcdf" path="res://assets/tiles/arena_tileset.tres" id="2_arena_tileset"]
+[ext_resource type="Resource" uid="uid://d0o52x0h1ccd" path="res://resources/core_modules/test_attack_module.tres" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://djfmd0tg402gy" path="res://entities/hero/hero.tscn" id="3_hero"]
+[ext_resource type="PackedScene" uid="uid://bvtng3wluoxek" path="res://entities/core_tower/core_tower.tscn" id="4_core_tower"]
+[ext_resource type="PackedScene" uid="uid://1kjsuau2sg0o" path="res://ui/choice_screen.tscn" id="5_choice_screen"]
+[ext_resource type="PackedScene" uid="uid://c3excdkpq08au" path="res://ui/hud/game_hud.tscn" id="6_game_hud"]
+[ext_resource type="PackedScene" uid="uid://mainmenu001" path="res://ui/menus/main_menu.tscn" id="7_main_menu"]
+[ext_resource type="PackedScene" uid="uid://dt6g6oltgqwno" path="res://ui/menus/game_over_screen.tscn" id="8_game_over"]
+[ext_resource type="PackedScene" uid="uid://bfc6xu35ts60w" path="res://ui/menus/meta_shop.tscn" id="9_meta_shop"]
+[ext_resource type="PackedScene" uid="uid://wry14260xkia" path="res://ui/menus/settings_screen.tscn" id="10_settings"]
+[ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="11_pause_menu"]
+
+[node name="Main" type="Node2D" unique_id=841399123]
+script = ExtResource("1_main")
+test_module = ExtResource("2_lquwl")
+
+[node name="GameplayRoot" type="Node2D" parent="." unique_id=900100001]
+unique_name_in_owner = true
+
+[node name="ArenaTileMap" type="TileMapLayer" parent="GameplayRoot" unique_id=533475365]
+unique_name_in_owner = true
+tile_set = ExtResource("2_arena_tileset")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="GameplayRoot" unique_id=1792357922]
+
+[node name="CoreSpawn" type="Marker2D" parent="GameplayRoot" unique_id=1152848050]
+unique_name_in_owner = true
+
+[node name="CoreTower" parent="GameplayRoot/CoreSpawn" unique_id=168125741 instance=ExtResource("4_core_tower")]
+unique_name_in_owner = true
+
+[node name="EnemySpawnTimer" type="Timer" parent="GameplayRoot" unique_id=2093847561]
+unique_name_in_owner = true
+
+[node name="Hero" parent="GameplayRoot" unique_id=351065934 instance=ExtResource("3_hero")]
+unique_name_in_owner = true
+position = Vector2(140, 0)
+
+[node name="GameplayCamera" type="Camera2D" parent="GameplayRoot" unique_id=1380591696]
+unique_name_in_owner = true
+zoom = Vector2(0.58, 0.58)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=31616726]
+layer = 20
+
+[node name="GameHUD" parent="UI" unique_id=728364501 instance=ExtResource("6_game_hud")]
+unique_name_in_owner = true
+
+[node name="ChoiceScreen" parent="UI" unique_id=918273645 instance=ExtResource("5_choice_screen")]
+unique_name_in_owner = true
+
+[node name="Menus" type="CanvasLayer" parent="." unique_id=900200001]
+layer = 30
+
+[node name="MainMenu" parent="Menus" unique_id=900200002 instance=ExtResource("7_main_menu")]
+unique_name_in_owner = true
+
+[node name="GameOverScreen" parent="Menus" unique_id=900200003 instance=ExtResource("8_game_over")]
+unique_name_in_owner = true
+
+[node name="MetaShop" parent="Menus" unique_id=900200004 instance=ExtResource("9_meta_shop")]
+unique_name_in_owner = true
+
+[node name="SettingsScreen" parent="Menus" unique_id=900200005 instance=ExtResource("10_settings")]
+unique_name_in_owner = true
+
+[node name="PauseMenu" parent="Menus" unique_id=900200006 instance=ExtResource("11_pause_menu")]
+unique_name_in_owner = true

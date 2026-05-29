@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ProjectileData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/projectiles/ProjectileData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://entities/projectiles/projectile_core.svg" id="2_tex"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"core_plasma"
+display_name = "Plasma bolt"
+speed = 620.0
+lifetime = 1.8
+max_range = 480.0
+visual_texture = ExtResource("2_tex")
+visual_modulate = Color(1, 0.72, 0.35, 1)
+visual_scale = Vector2(1.35, 1.35)
+trail_color = Color(1, 0.55, 0.2, 0.85)
+trail_width = 7.0
+hit_effect_type = &"core_shot"

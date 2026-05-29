@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://d0o52x0h1ccd"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_core_module_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_stat_modifier"]
+
+[sub_resource type="Resource" id="StatModifier_core_damage"]
+script = ExtResource("2_stat_modifier")
+stat_name = &"core_damage"
+value = 20.0
+is_percentage = true
+
+[resource]
+script = ExtResource("1_core_module_data")
+id = &"test_attack"
+display_name = "Test Attack Module"
+description = "Test module for slot installation (ATTACK). +20% core_damage."
+category = &"OFFENSE"
+essence_cost = 10
+modifiers = Array[ExtResource("2_stat_modifier")]([SubResource("StatModifier_core_damage")])

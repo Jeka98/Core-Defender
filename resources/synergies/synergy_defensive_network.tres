@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Script" path="res://resources/synergies/SynergyData.gd" id="1_data"]
+[ext_resource type="Script" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_defense_pct"]
+script = ExtResource("2_mod")
+stat_name = &"core_defense"
+value = 30.0
+is_percentage = true
+
+[resource]
+script = ExtResource("1_data")
+synergy_id = &"defensive_network"
+description = "Defensive Network: 2+ DEFENSE modules — +30% core defense."
+required_category = &"DEFENSE"
+min_module_count = 2
+bonus_modifiers = Array[ExtResource("2_mod")]([SubResource("mod_defense_pct")])

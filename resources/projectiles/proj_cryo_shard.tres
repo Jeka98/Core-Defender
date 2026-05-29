@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ProjectileData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/projectiles/ProjectileData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://entities/projectiles/projectile_cryo.svg" id="2_tex"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"cryo_shard"
+display_name = "Cryo shard"
+speed = 420.0
+lifetime = 1.9
+max_range = 300.0
+apply_slow_factor = 0.55
+apply_slow_duration = 2.0
+tags = Array[StringName]([&"chill"])
+visual_texture = ExtResource("2_tex")
+visual_modulate = Color(0.75, 0.95, 1, 1)
+visual_scale = Vector2(1.2, 1.2)
+trail_color = Color(0.5, 0.9, 1, 0.85)
+trail_width = 5.5
+hit_effect_type = &"frost_hit"

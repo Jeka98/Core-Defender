@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvisattackring01"]
+
+[ext_resource type="Texture2D" path="res://entities/core_tower/visuals/attack_ring_visual.svg" id="1_texture"]
+
+[node name="AttackRingVisual" type="Node2D"]
+
+[node name="RingSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 0.85, 0.55, 1)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("1_texture")

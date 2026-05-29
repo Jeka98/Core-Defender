@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://qbcu3ilrt7lg"]
+
+[ext_resource type="Script" path="res://entities/core_tower/core_visual_module.gd" id="1_visual_module"]
+[ext_resource type="PackedScene" uid="uid://cmodvispres01" path="res://entities/core_tower/visuals/module_visual_presentation.tscn" id="2_visual_scene"]
+
+[node name="GenericModuleVisual" type="Node2D"]
+script = ExtResource("1_visual_module")
+visual_scene = ExtResource("2_visual_scene")

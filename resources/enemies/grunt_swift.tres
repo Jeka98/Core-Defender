@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/EnemyData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"grunt_swift"
+display_name = "Swift Grunt"
+enemy_type = &"FAST"
+health = 8
+speed = 125
+damage = 1
+essence_value = 1
+visual_modulate = Color(0.85, 1, 0.9, 1)
+visual_scale = 0.85
+tags = Array[StringName]([&"fast"])

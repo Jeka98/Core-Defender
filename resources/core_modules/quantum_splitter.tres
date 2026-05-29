@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://f2jpj761bghx"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"core_damage"
+value = 22
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("2_mod")
+stat_name = &"hero_damage"
+value = 12
+is_percentage = true
+
+[resource]
+script = ExtResource("1_data")
+id = &"quantum_splitter"
+display_name = "Quantum Splitter"
+description = "Splits damage across timelines."
+rarity = &"EPIC"
+category = &"OFFENSE"
+tags = Array[StringName]([&"quantum"])
+visual_tint = Color(0.85, 0.55, 1, 1)
+visual_scale = 1.1
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0"), SubResource("mod_1")])

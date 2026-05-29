@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://lo42esj541wi"]
+
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="1_mod"]
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="2_data"]
+
+[sub_resource type="Resource" id="mod_core_dmg"]
+script = ExtResource("1_mod")
+stat_name = &"core_damage"
+value = 40.0
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_hero_dmg"]
+script = ExtResource("1_mod")
+stat_name = &"hero_damage"
+value = 25.0
+is_percentage = true
+
+[resource]
+script = ExtResource("2_data")
+id = &"test_legendary_rift"
+display_name = "Legendary Rift"
+description = "A unstable dimensional tear powering all weapons. +40% core damage, +25% hero damage. Unique."
+rarity = &"LEGENDARY"
+essence_cost = 120
+is_unique = true
+modifiers = Array[ExtResource("1_mod")]([SubResource("mod_core_dmg"), SubResource("mod_hero_dmg")])

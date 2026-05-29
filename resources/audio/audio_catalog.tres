@@ -1,0 +1,46 @@
+[gd_resource type="Resource" load_steps=21 format=3]
+[ext_resource type="Script" path="res://resources/audio/AudioCatalog.gd" id="script"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/button_click.wav" id="1"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/choice_selected.wav" id="2"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/core_damaged.wav" id="3"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/core_low_hp.wav" id="4"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/core_shot.wav" id="5"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/critical_hit.wav" id="6"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/enemy_death.wav" id="7"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/enemy_hit.wav" id="8"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/essence_magnet_loop.wav" id="9"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/essence_pickup.wav" id="10"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/game_over.wav" id="11"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/hero_shot.wav" id="12"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/legendary_module.wav" id="13"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/module_installed.wav" id="14"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/upgrade_applied.wav" id="15"]
+[ext_resource type="AudioStream" path="res://resources/audio/sfx/wave_start.wav" id="16"]
+[ext_resource type="AudioStream" path="res://resources/audio/music/battle_music_1.wav" id="17"]
+[ext_resource type="AudioStream" path="res://resources/audio/music/menu_music.wav" id="18"]
+[ext_resource type="AudioStream" path="res://resources/audio/music/victory_sting.wav" id="19"]
+[resource]
+script = ExtResource("script")
+sfx = {
+"button_click": ExtResource("1"),
+"choice_selected": ExtResource("2"),
+"core_damaged": ExtResource("3"),
+"core_low_hp": ExtResource("4"),
+"core_shot": ExtResource("5"),
+"critical_hit": ExtResource("6"),
+"enemy_death": ExtResource("7"),
+"enemy_hit": ExtResource("8"),
+"essence_magnet_loop": ExtResource("9"),
+"essence_pickup": ExtResource("10"),
+"game_over": ExtResource("11"),
+"hero_shot": ExtResource("12"),
+"legendary_module": ExtResource("13"),
+"module_installed": ExtResource("14"),
+"upgrade_applied": ExtResource("15"),
+"wave_start": ExtResource("16"),
+}
+music = {
+"battle_music_1": ExtResource("17"),
+"menu_music": ExtResource("18"),
+"victory_sting": ExtResource("19"),
+}

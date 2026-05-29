@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ProjectileData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/projectiles/ProjectileData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://entities/projectiles/projectile_mortar.svg" id="2_tex"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"mortar_shell"
+display_name = "Mortar shell"
+motion_style = 1
+speed = 280.0
+lifetime = 3.0
+arc_height = 68.0
+explode_radius = 88.0
+visual_texture = ExtResource("2_tex")
+visual_modulate = Color(1, 0.82, 0.55, 1)
+visual_scale = Vector2(1.2, 1.2)
+trail_color = Color(1, 0.55, 0.25, 0.75)
+trail_width = 6.0
+hit_effect_type = &"mortar_explosion"
+explode_effect_type = &"mortar_explosion"

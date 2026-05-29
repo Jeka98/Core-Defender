@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bvtng3wluoxek"]
+
+[ext_resource type="Script" uid="uid://cif1jvw0ewen4" path="res://entities/core_tower/core_tower.gd" id="1_core_tower"]
+[ext_resource type="PackedScene" uid="uid://cattackrangevfx1" path="res://entities/vfx/attack_range_indicator.tscn" id="2_range_indicator"]
+[ext_resource type="Texture2D" uid="uid://dt0o8f0l248c3" path="res://entities/core_tower/core_placeholder.svg" id="5_core_texture"]
+[ext_resource type="PackedScene" uid="uid://uymhmqsq4uga" path="res://entities/core_tower/visual_modules/visual_module_test_attack.tscn" id="3_visual_attack"]
+[ext_resource type="PackedScene" uid="uid://uymhxbfvgnga" path="res://entities/core_tower/visual_modules/visual_module_test_legendary.tscn" id="4_visual_legendary"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_core"]
+radius = 90.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blocker"]
+radius = 62.0
+
+[node name="CoreTower" type="Area2D" unique_id=2052661016]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_core_tower")
+attack_range = 420.0
+visual_module_prefabs = Array[PackedScene]([ExtResource("3_visual_attack"), ExtResource("4_visual_legendary")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=217706114]
+shape = SubResource("CircleShape2D_core")
+
+[node name="CoreBlocker" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoreBlocker"]
+shape = SubResource("CircleShape2D_blocker")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+radius = 62.0
+
+[node name="AttackRangeIndicator" parent="." instance=ExtResource("2_range_indicator")]
+unique_name_in_owner = true
+draw_z_index = 1
+ring_color = Color(0.45, 0.78, 1, 0.4)
+fill_color = Color(0.4, 0.7, 1, 0.08)
+
+[node name="CoreSprite" type="Sprite2D" parent="." unique_id=1212238239]
+unique_name_in_owner = true
+z_index = 2
+texture = ExtResource("5_core_texture")
+
+[node name="VisualContainer" type="Node2D" parent="." unique_id=52123482]
+unique_name_in_owner = true
+z_index = 3
+
+[node name="ModuleAttachmentPoint" type="Marker2D" parent="." unique_id=1974581462]
+unique_name_in_owner = true
+
+[node name="CoreAttackTimer" type="Timer" parent="." unique_id=705609959]
+unique_name_in_owner = true

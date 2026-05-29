@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ChoiceOption" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/choices/ChoiceOption.gd" id="1_option"]
+[ext_resource type="Resource" path="res://resources/core_modules/void_anchor.tres" id="2_module"]
+[ext_resource type="Texture2D" path="res://entities/core_tower/core_placeholder.svg" id="3_icon"]
+
+[resource]
+script = ExtResource("1_option")
+title = "Якорь пустоты"
+description = "Макс. HP и защита"
+title_key = ""
+description_key = ""
+icon = ExtResource("3_icon")
+choice_type = &"MODULE"
+linked_module = ExtResource("2_module")

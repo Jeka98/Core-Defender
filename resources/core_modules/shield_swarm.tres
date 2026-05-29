@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://d0r5dj2u7dcmy"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"core_defense"
+value = 15
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("2_mod")
+stat_name = &"core_max_hp"
+value = 60
+
+[resource]
+script = ExtResource("1_data")
+id = &"shield_swarm"
+display_name = "Shield Swarm"
+description = "Drone shield network."
+rarity = &"RARE"
+category = &"DEFENSE"
+tags = Array[StringName]([&"drone", &"defense"])
+visual_tint = Color(0.8, 0.9, 1, 1)
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0"), SubResource("mod_1")])

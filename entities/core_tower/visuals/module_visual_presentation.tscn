@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cmodvispres01"]
+
+[ext_resource type="Script" path="res://entities/core_tower/visuals/module_visual_presentation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://entities/core_tower/visuals/attack_ring_visual.svg" id="2_tex"]
+
+[node name="ModuleVisualPresentation" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="GlowSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 0.85, 0.45, 0.55)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("2_tex")
+
+[node name="ModuleSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("2_tex")
+
+[node name="IdleParticles" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true
+amount = 12
+lifetime = 1.2
+explosiveness = 0.0
+randomness = 0.35
+emitting = true
+process_material = null
+
+[node name="InstallParticles" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true
+amount = 24
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.85
+emitting = false

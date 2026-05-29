@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ProjectileData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/projectiles/ProjectileData.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://entities/projectiles/projectile_sniper.svg" id="2_tex"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"sniper_slug"
+display_name = "Sniper slug"
+speed = 900.0
+lifetime = 1.4
+max_range = 420.0
+visual_texture = ExtResource("2_tex")
+visual_modulate = Color(0.95, 0.8, 1, 1)
+visual_scale = Vector2(1.45, 0.75)
+trail_color = Color(0.85, 0.65, 1, 0.9)
+trail_width = 3.5
+hit_effect_type = &"sniper_hit"

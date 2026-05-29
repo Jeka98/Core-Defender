@@ -1,0 +1,382 @@
+[gd_scene load_steps=6 format=3 uid="uid://gamehudscene001"]
+
+[ext_resource type="Script" path="res://ui/hud/game_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://chudslidepanel01" path="res://ui/hud/hud_slide_panel.tscn" id="2_slide"]
+[ext_resource type="PackedScene" uid="uid://dakjqiae76caa" path="res://ui/aux_tower_pick_screen.tscn" id="3_aux_pick"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.07, 0.09, 0.13, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.28, 0.38, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hp_bg"]
+bg_color = Color(0.12, 0.14, 0.18, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hp_fill"]
+bg_color = Color(0.35, 0.82, 0.55, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="GameHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="HUDRoot" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FloatingTextLayer" type="Control" parent="HUDRoot"]
+unique_name_in_owner = true
+z_index = 12
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftUpgradesDrawer" parent="HUDRoot" instance=ExtResource("2_slide")]
+unique_name_in_owner = true
+z_index = 0
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 304.0
+grow_vertical = 2
+slide_from_left = true
+
+[node name="RightStatsDrawer" parent="HUDRoot" instance=ExtResource("2_slide")]
+unique_name_in_owner = true
+z_index = 0
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -304.0
+grow_vertical = 2
+slide_from_left = false
+
+[node name="AuxTowerPickScreen" parent="HUDRoot" instance=ExtResource("3_aux_pick")]
+unique_name_in_owner = true
+z_index = 5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="PanelContainer" parent="HUDRoot"]
+unique_name_in_owner = true
+z_index = 20
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="TopHBox" type="HBoxContainer" parent="HUDRoot/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LeftColumn" type="HBoxContainer" parent="HUDRoot/TopBar/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+alignment = 0
+
+[node name="CoreSection" type="VBoxContainer" parent="HUDRoot/TopBar/TopHBox/LeftColumn"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 3
+
+[node name="LowHpPulse" type="ColorRect" parent="HUDRoot/TopBar/TopHBox/LeftColumn/CoreSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.9, 0.15, 0.12, 0.35)
+
+[node name="CoreTitle" type="Label" parent="HUDRoot/TopBar/TopHBox/LeftColumn/CoreSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.88, 1)
+theme_override_font_sizes/font_size = 10
+text = "Ядро"
+
+[node name="CoreHpRow" type="HBoxContainer" parent="HUDRoot/TopBar/TopHBox/LeftColumn/CoreSection"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CoreHpBar" type="ProgressBar" parent="HUDRoot/TopBar/TopHBox/LeftColumn/CoreSection/CoreHpRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1000.0
+value = 1000.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBox_hp_bg")
+theme_override_styles/fill = SubResource("StyleBox_hp_fill")
+
+[node name="CoreHpLabel" type="Label" parent="HUDRoot/TopBar/TopHBox/LeftColumn/CoreSection/CoreHpRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "1000 / 1000"
+
+[node name="CenterColumn" type="CenterContainer" parent="HUDRoot/TopBar/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="WaveLabel" type="Label" parent="HUDRoot/TopBar/TopHBox/CenterColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Волна 1"
+horizontal_alignment = 1
+
+[node name="RightColumn" type="HBoxContainer" parent="HUDRoot/TopBar/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+alignment = 2
+theme_override_constants/separation = 10
+
+[node name="CheatAetherButton" type="Button" parent="HUDRoot/TopBar/TopHBox/RightColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 28)
+layout_mode = 2
+tooltip_text = "Тест: +1000 эфира (мета-валюта)"
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+text = "+1000 ✦"
+
+[node name="SpeedPauseColumn" type="VBoxContainer" parent="HUDRoot/TopBar/TopHBox/RightColumn"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 4
+
+[node name="PauseButton" type="Button" parent="HUDRoot/TopBar/TopHBox/RightColumn/SpeedPauseColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Пауза"
+
+[node name="SpeedPanel" type="HBoxContainer" parent="HUDRoot/TopBar/TopHBox/RightColumn/SpeedPauseColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="SpeedCaption" type="Label" parent="HUDRoot/TopBar/TopHBox/RightColumn/SpeedPauseColumn/SpeedPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+text = "Скорость"
+
+[node name="SpeedButton1x" type="Button" parent="HUDRoot/TopBar/TopHBox/RightColumn/SpeedPauseColumn/SpeedPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+text = "1x"
+
+[node name="SpeedButton2x" type="Button" parent="HUDRoot/TopBar/TopHBox/RightColumn/SpeedPauseColumn/SpeedPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+text = "2x"
+
+[node name="SpeedButton3x" type="Button" parent="HUDRoot/TopBar/TopHBox/RightColumn/SpeedPauseColumn/SpeedPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+text = "3x"
+
+[node name="SpeedValueLabel" type="Label" parent="HUDRoot/TopBar/TopHBox/RightColumn/SpeedPauseColumn/SpeedPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "1.0x"
+
+[node name="EssenceSection" type="VBoxContainer" parent="HUDRoot/TopBar/TopHBox/RightColumn"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="EssenceCaption" type="Label" parent="HUDRoot/TopBar/TopHBox/RightColumn/EssenceSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+text = "Эссенция"
+horizontal_alignment = 2
+
+[node name="EssencePanel" type="HBoxContainer" parent="HUDRoot/TopBar/TopHBox/RightColumn/EssenceSection"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="EssenceIcon" type="Label" parent="HUDRoot/TopBar/TopHBox/RightColumn/EssenceSection/EssencePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "◆"
+
+[node name="EssenceLabel" type="Label" parent="HUDRoot/TopBar/TopHBox/RightColumn/EssenceSection/EssencePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+
+[node name="TimerPanel" type="PanelContainer" parent="HUDRoot"]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 62.0
+offset_right = 110.0
+offset_bottom = 94.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="TimerLabel" type="Label" parent="HUDRoot/TimerPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Враги: 0"
+horizontal_alignment = 1
+
+[node name="BottomBar" type="PanelContainer" parent="HUDRoot"]
+unique_name_in_owner = true
+z_index = 20
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -54.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="BottomHBox" type="HBoxContainer" parent="HUDRoot/BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AuxSection" type="HBoxContainer" parent="HUDRoot/BottomBar/BottomHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="AuxCaption" type="Label" parent="HUDRoot/BottomBar/BottomHBox/AuxSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "Турели"
+
+[node name="AuxIcons" type="HBoxContainer" parent="HUDRoot/BottomBar/BottomHBox/AuxSection"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="AuxIcon0" type="ColorRect" parent="HUDRoot/BottomBar/BottomHBox/AuxSection/AuxIcons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+color = Color(0.35, 0.38, 0.42, 0.55)
+
+[node name="AuxIcon1" type="ColorRect" parent="HUDRoot/BottomBar/BottomHBox/AuxSection/AuxIcons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+color = Color(0.35, 0.38, 0.42, 0.55)
+
+[node name="AuxIcon2" type="ColorRect" parent="HUDRoot/BottomBar/BottomHBox/AuxSection/AuxIcons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+color = Color(0.35, 0.38, 0.42, 0.55)
+
+[node name="AuxCountLabel" type="Label" parent="HUDRoot/BottomBar/BottomHBox/AuxSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0 / 3"
+
+[node name="AetherSection" type="VBoxContainer" parent="HUDRoot/BottomBar/BottomHBox"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 0
+
+[node name="AetherCaption" type="Label" parent="HUDRoot/BottomBar/BottomHBox/AetherSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+text = "Эфир"
+horizontal_alignment = 2
+
+[node name="AetherRow" type="HBoxContainer" parent="HUDRoot/BottomBar/BottomHBox/AetherSection"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="AetherIcon" type="Label" parent="HUDRoot/BottomBar/BottomHBox/AetherSection/AetherRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "✦"
+
+[node name="AetherLabel" type="Label" parent="HUDRoot/BottomBar/BottomHBox/AetherSection/AetherRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2

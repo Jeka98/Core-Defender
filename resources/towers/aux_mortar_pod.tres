@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AuxiliaryTowerData" format=3 uid="uid://gkilofyu6s15"]
+
+[ext_resource type="Script" uid="uid://cw5aj4wt3ptw0" path="res://resources/towers/AuxiliaryTowerData.gd" id="1_data"]
+[ext_resource type="Resource" path="res://resources/projectiles/proj_mortar_shell.tres" id="2_proj"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"aux_mortar_pod"
+display_name = "Мортира"
+description = "Взрывной урон по площади"
+essence_cost = 20
+attack_damage = 9
+attack_interval = 1.6
+attack_range = 200
+projectile_data = ExtResource("2_proj")
+attack_style = 1
+aoe_radius = 88
+tower_tint = Color(1, 0.8, 0.55, 1)

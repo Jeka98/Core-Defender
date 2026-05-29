@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AuxiliaryTowerData" format=3 uid="uid://cgdckoavkr1jk"]
+
+[ext_resource type="Script" uid="uid://cw5aj4wt3ptw0" path="res://resources/towers/AuxiliaryTowerData.gd" id="1_data"]
+[ext_resource type="Resource" path="res://resources/projectiles/proj_cryo_shard.tres" id="2_proj"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"aux_cryo_turret"
+display_name = "Крио-турель"
+description = "Ледяные снаряды с замедлением"
+attack_damage = 5
+attack_interval = 1.0
+attack_range = 240
+projectile_data = ExtResource("2_proj")
+attack_style = 2
+tower_tint = Color(0.65, 0.9, 1, 1)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MetaProgressionData" format=3]
+
+[ext_resource type="Script" path="res://resources/meta_progression/MetaProgressionData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+meta_currency = 0
+unlocked_modules = Array[StringName]([&"test_attack_module"])
+unlocked_heroes = Array[StringName]([&"default_hero"])
+unlocked_biomes = Array[StringName]([&"arena_default"])

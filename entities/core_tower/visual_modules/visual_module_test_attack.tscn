@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvmodtestattack01"]
+
+[ext_resource type="Script" path="res://entities/core_tower/core_visual_module.gd" id="1_visual_module"]
+[ext_resource type="PackedScene" uid="uid://cvisattackring01" path="res://entities/core_tower/visuals/attack_ring_visual.tscn" id="2_visual_scene"]
+
+[node name="VisualModuleTestAttack" type="Node2D"]
+position = Vector2(72, -8)
+script = ExtResource("1_visual_module")
+module_id = &"test_attack"
+visual_scene = ExtResource("2_visual_scene")

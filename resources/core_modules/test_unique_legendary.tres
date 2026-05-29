@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CoreModuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/core_modules/CoreModuleData.gd" id="1_core_module_data"]
+
+[resource]
+script = ExtResource("1_core_module_data")
+id = &"test_unique_legendary"
+display_name = "Test Unique Legendary"
+description = "Unique legendary test module (LEGENDARY slot)."
+rarity = &"LEGENDARY"
+category = &"UTILITY"
+essence_cost = 999
+max_level = 1
+is_unique = true

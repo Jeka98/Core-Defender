@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://butpm8wbr6ylb"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_defense_pct"]
+script = ExtResource("2_mod")
+stat_name = &"core_defense"
+value = 20.0
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_max_hp"]
+script = ExtResource("2_mod")
+stat_name = &"core_max_hp"
+value = 150.0
+
+[resource]
+script = ExtResource("1_data")
+id = &"test_defensive_shell"
+display_name = "Defensive Shell"
+description = "Reinforced plating around the Core. +20% damage reduction and +150 max HP."
+rarity = &"RARE"
+category = &"DEFENSE"
+essence_cost = 40
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_defense_pct"), SubResource("mod_max_hp")])

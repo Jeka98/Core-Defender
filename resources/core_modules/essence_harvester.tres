@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://bu0ue8aiouogc"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+[ext_resource type="Resource" path="res://resources/core_modules/abilities/ability_essence_burst.tres" id="3_ability"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"essence_gained"
+value = 18
+is_percentage = true
+
+[resource]
+script = ExtResource("1_data")
+id = &"essence_harvester"
+display_name = "Essence Harvester"
+description = "Periodic essence surge."
+rarity = &"RARE"
+category = &"ECONOMY"
+tags = Array[StringName]([&"essence", &"economy"])
+visual_tint = Color(0.55, 1, 0.75, 1)
+visual_scale = 0.95
+ability = ExtResource("3_ability")
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0")])

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvmodtestlegend01"]
+
+[ext_resource type="Script" path="res://entities/core_tower/core_visual_module.gd" id="1_visual_module"]
+[ext_resource type="PackedScene" uid="uid://cvislegendaura01" path="res://entities/core_tower/visuals/legendary_aura_visual.tscn" id="2_visual_scene"]
+
+[node name="VisualModuleTestLegendary" type="Node2D"]
+script = ExtResource("1_visual_module")
+module_id = &"test_unique_legendary"
+visual_scene = ExtResource("2_visual_scene")

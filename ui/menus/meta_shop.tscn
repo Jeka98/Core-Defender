@@ -1,0 +1,224 @@
+[gd_scene load_steps=3 format=3 uid="uid://metashopscene01"]
+
+[ext_resource type="Script" path="res://ui/menus/meta_shop.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.05, 0.07, 0.11, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.36, 0.48, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[node name="MetaShop" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.94)
+
+[node name="FloatingLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = -32.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="CenterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="CenterPanel/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterPanel/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "Meta Shop"
+
+[node name="AetherLabel" type="Label" parent="CenterPanel/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+text = "✦ Эфир: 0"
+
+[node name="TabContainer" type="TabContainer" parent="CenterPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Сила ядра" type="ScrollContainer" parent="CenterPanel/VBox/TabContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CoreGrid" type="GridContainer" parent="CenterPanel/VBox/TabContainer/Сила ядра"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Мощь героя" type="ScrollContainer" parent="CenterPanel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="HeroGrid" type="GridContainer" parent="CenterPanel/VBox/TabContainer/Мощь героя"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Экономика" type="ScrollContainer" parent="CenterPanel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EconomyGrid" type="GridContainer" parent="CenterPanel/VBox/TabContainer/Экономика"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Защита" type="ScrollContainer" parent="CenterPanel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="DefenseGrid" type="GridContainer" parent="CenterPanel/VBox/TabContainer/Защита"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Синергии" type="ScrollContainer" parent="CenterPanel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SynergyGrid" type="GridContainer" parent="CenterPanel/VBox/TabContainer/Синергии"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Разблокировки" type="HBoxContainer" parent="CenterPanel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="UnlockLists" type="VBoxContainer" parent="CenterPanel/VBox/TabContainer/Разблокировки"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 8
+
+[node name="ModulesLabel" type="Label" parent="CenterPanel/VBox/TabContainer/Разблокировки/UnlockLists"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Модули Core"
+
+[node name="ModulesList" type="ItemList" parent="CenterPanel/VBox/TabContainer/Разблокировки/UnlockLists"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AuxLabel" type="Label" parent="CenterPanel/VBox/TabContainer/Разблокировки/UnlockLists"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Вспомогательные турели"
+
+[node name="AuxList" type="ItemList" parent="CenterPanel/VBox/TabContainer/Разблокировки/UnlockLists"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="UnlockDetailPanel" type="VBoxContainer" parent="CenterPanel/VBox/TabContainer/Разблокировки"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.9
+theme_override_constants/separation = 8
+
+[node name="UnlockDetailLabel" type="RichTextLabel" parent="CenterPanel/VBox/TabContainer/Разблокировки/UnlockDetailPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Выберите разблокировку."
+fit_content = true
+
+[node name="UnlockBuyButton" type="Button" parent="CenterPanel/VBox/TabContainer/Разблокировки/UnlockDetailPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Разблокировать"
+
+[node name="BackButton" type="Button" parent="CenterPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Назад в меню"

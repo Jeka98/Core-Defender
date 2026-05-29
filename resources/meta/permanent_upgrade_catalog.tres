@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="PermanentUpgradeCatalog" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://resources/meta/PermanentUpgradeData.gd" id="1_data"]
+[ext_resource type="Script" path="res://resources/meta/PermanentUpgradeCatalog.gd" id="2_catalog"]
+
+[sub_resource type="Resource" id="u_core_damage"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_core_damage"
+display_name = "Урон ядра"
+description = "Постоянно увеличивает урон автоматических выстрелов ядра."
+category = 0
+stat_name = &"core_damage"
+value = 8.0
+base_cost = 30
+max_level = -1
+
+[sub_resource type="Resource" id="u_core_hp"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_core_max_hp"
+display_name = "Запас HP ядра"
+description = "Увеличивает максимальное здоровье ядра на каждом уровне."
+category = 0
+stat_name = &"core_max_hp"
+value = 80.0
+is_percentage = false
+base_cost = 35
+max_level = -1
+
+[sub_resource type="Resource" id="u_core_speed"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_core_attack_speed"
+display_name = "Скорострельность ядра"
+description = "Ядро стреляет быстрее."
+category = 0
+stat_name = &"core_attack_speed"
+value = 5.0
+base_cost = 40
+max_level = 10
+rarity = &"RARE"
+
+[sub_resource type="Resource" id="u_hero_damage"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_hero_damage"
+display_name = "Урон героя"
+description = "Герой наносит больше урона снарядами."
+category = 1
+stat_name = &"hero_damage"
+value = 6.0
+base_cost = 28
+max_level = -1
+
+[sub_resource type="Resource" id="u_hero_speed"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_hero_attack_speed"
+display_name = "Скорость атаки героя"
+description = "Герой перезаряжает автоатаку быстрее."
+category = 1
+stat_name = &"hero_attack_speed"
+value = 6.0
+base_cost = 32
+max_level = 12
+rarity = &"RARE"
+
+[sub_resource type="Resource" id="u_hero_move"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_hero_move_speed"
+display_name = "Скорость передвижения"
+description = "Герой быстрее перемещается по арене."
+category = 1
+stat_name = &"hero_move_speed"
+value = 4.0
+base_cost = 26
+max_level = 8
+
+[sub_resource type="Resource" id="u_essence"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_essence_gain"
+display_name = "Сбор эссенции"
+description = "Больше эссенции с каждого подбора и награды."
+category = 2
+stat_name = &"essence_gained"
+value = 12.0
+base_cost = 34
+max_level = -1
+
+[sub_resource type="Resource" id="u_aether"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_aether_earned"
+display_name = "Доход эфира"
+description = "Больше эфира в конце каждого забега."
+category = 2
+stat_name = &"aether_earned"
+value = 10.0
+base_cost = 55
+max_level = 8
+rarity = &"EPIC"
+
+[sub_resource type="Resource" id="u_defense"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_core_defense"
+display_name = "Броня ядра"
+description = "Снижает входящий урон по ядру."
+category = 3
+stat_name = &"core_defense"
+value = 5.0
+base_cost = 30
+max_level = -1
+
+[sub_resource type="Resource" id="u_synergy"]
+script = ExtResource("1_data")
+upgrade_id = &"perm_synergy_power"
+display_name = "Мощь синергий"
+description = "Усиливает бонусы от активных синергий модулей."
+category = 4
+stat_name = &"synergy_power"
+value = 15.0
+base_cost = 60
+max_level = 6
+rarity = &"EPIC"
+
+[resource]
+script = ExtResource("2_catalog")
+upgrades = Array[Resource]([SubResource("u_core_damage"), SubResource("u_core_hp"), SubResource("u_core_speed"), SubResource("u_hero_damage"), SubResource("u_hero_speed"), SubResource("u_hero_move"), SubResource("u_essence"), SubResource("u_aether"), SubResource("u_defense"), SubResource("u_synergy")])

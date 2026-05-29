@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bessencepickup01"]
+
+[ext_resource type="Script" path="res://entities/loot/essence_pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://entities/loot/essence_pickup.svg" id="2_texture"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 14.0
+
+[node name="EssencePickup" type="Area2D"]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("1_pickup")
+
+[node name="PickupSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("2_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

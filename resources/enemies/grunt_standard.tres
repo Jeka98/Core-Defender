@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/EnemyData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"grunt_standard"
+display_name = "Grunt"
+enemy_type = &"NORMAL"
+health = 12
+speed = 80
+damage = 1
+essence_value = 1
+visual_modulate = Color(1, 1, 1, 1)
+visual_scale = 1.0
+tags = Array[StringName]([])

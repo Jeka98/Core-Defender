@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://bv1t8u0so3tha"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+[ext_resource type="Resource" path="res://resources/core_modules/abilities/ability_chain_lightning.tres" id="3_ability"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"core_damage"
+value = 18
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("2_mod")
+stat_name = &"core_attack_speed"
+value = 8
+is_percentage = true
+
+[resource]
+script = ExtResource("1_data")
+id = &"plasma_lance"
+display_name = "Plasma Lance"
+description = "Arc damage + chain lightning."
+rarity = &"RARE"
+category = &"OFFENSE"
+tags = Array[StringName]([&"tesla", &"energy"])
+visual_tint = Color(0.55, 0.85, 1, 1)
+visual_scale = 1.1
+ability = ExtResource("3_ability")
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0"), SubResource("mod_1")])

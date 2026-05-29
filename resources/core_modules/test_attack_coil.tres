@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://35temaso4iy5"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_damage_pct"]
+script = ExtResource("2_mod")
+stat_name = &"core_damage"
+value = 25.0
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_damage_flat"]
+script = ExtResource("2_mod")
+stat_name = &"core_damage"
+value = 10.0
+
+[resource]
+script = ExtResource("1_data")
+id = &"test_attack_coil"
+display_name = "Attack Coil"
+description = "Channels energy into the Core's main battery. +25% core damage and +10 flat damage per shot."
+category = &"OFFENSE"
+tags = Array[StringName]([&"tesla"])
+essence_cost = 25
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_damage_pct"), SubResource("mod_damage_flat")])

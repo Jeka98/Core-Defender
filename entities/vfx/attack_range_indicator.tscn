@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ddav0keuxihrw"]
+
+[ext_resource type="Script" path="res://entities/vfx/attack_range_indicator.gd" id="1_script"]
+
+[node name="AttackRangeIndicator" type="Node2D"]
+script = ExtResource("1_script")
+ring_color = Color(0.45, 0.75, 1, 0.38)
+fill_color = Color(0.45, 0.75, 1, 0.07)

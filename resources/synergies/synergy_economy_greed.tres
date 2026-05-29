@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SynergyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/synergies/SynergyData.gd" id="1_syn"]
+[ext_resource type="Script" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"essence_gained"
+value = 10
+is_percentage = true
+
+
+[resource]
+script = ExtResource("1_syn")
+synergy_id = &"economy_greed"
+description = "2+ ECONOMY: +10%% essence."
+required_tags = Array[StringName]([])
+required_category = &"ECONOMY"
+min_module_count = 2
+bonus_modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0")])

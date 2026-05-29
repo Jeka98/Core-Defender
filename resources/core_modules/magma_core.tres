@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://dwh73dbjw33wx"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+[ext_resource type="Resource" path="res://resources/core_modules/abilities/ability_pulse_nova.tres" id="3_ability"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"core_damage"
+value = 30
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("2_mod")
+stat_name = &"core_max_hp"
+value = 80
+
+[resource]
+script = ExtResource("1_data")
+id = &"magma_core"
+display_name = "Magma Core"
+description = "Legendary volcanic nova."
+rarity = &"LEGENDARY"
+category = &"OFFENSE"
+tags = Array[StringName]([&"burn", &"nova"])
+visual_tint = Color(1, 0.45, 0.25, 1)
+visual_scale = 1.35
+ability = ExtResource("3_ability")
+is_unique = true
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0"), SubResource("mod_1")])

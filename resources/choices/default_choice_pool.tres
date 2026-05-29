@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ChoicePool" format=3 uid="uid://4ammhdgrw2gq"]
+
+[ext_resource type="Script" uid="uid://dld3mgmsn87k7" path="res://resources/choices/ChoiceOption.gd" id="1_l0mtl"]
+[ext_resource type="Script" uid="uid://df6rjy5epegd" path="res://resources/choices/ChoicePool.gd" id="1_pool"]
+[ext_resource type="Script" uid="uid://f3f841marka4" path="res://resources/skills/HeroSkillData.gd" id="20_537rq"]
+[ext_resource type="Script" uid="uid://bfbnw7l10dl83" path="res://resources/upgrades/UpgradeData.gd" id="23_21r28"]
+[ext_resource type="Resource" path="res://resources/upgrades/test_core_hp_up.tres" id="hp1"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_attack_coil.tres" id="m0"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_defensive_shell.tres" id="m1"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_economy_core.tres" id="m2"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_overcharge.tres" id="m3"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_legendary_rift.tres" id="m4"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_plasma_lance.tres" id="m5"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_frost_prism.tres" id="m6"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_solar_flare.tres" id="m7"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_void_anchor.tres" id="m8"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_essence_harvester.tres" id="m9"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_overclock_matrix.tres" id="m10"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_arc_capacitor.tres" id="m11"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_gravity_well.tres" id="m12"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_magma_core.tres" id="m13"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_quantum_splitter.tres" id="m14"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_chronometer.tres" id="m15"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_shield_swarm.tres" id="m16"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_power_strike.tres" id="s1"]
+[ext_resource type="Resource" path="res://resources/skills/test_swift_step.tres" id="sk1"]
+[ext_resource type="Resource" path="res://resources/choices/presets/choice_hero_damage_up.tres" id="u1"]
+
+[resource]
+script = ExtResource("1_pool")
+risky_roll_chance = 0.22
+module_presets = Array[ExtResource("1_l0mtl")]([ExtResource("m0"), ExtResource("m1"), ExtResource("m2"), ExtResource("m3"), ExtResource("m4"), ExtResource("m5"), ExtResource("m6"), ExtResource("m7"), ExtResource("m8"), ExtResource("m9"), ExtResource("m10"), ExtResource("m11"), ExtResource("m12"), ExtResource("m13"), ExtResource("m14"), ExtResource("m15"), ExtResource("m16")])
+skill_presets = Array[ExtResource("1_l0mtl")]([ExtResource("s1")])
+upgrade_presets = Array[ExtResource("1_l0mtl")]([ExtResource("u1")])
+skill_blueprints = Array[ExtResource("20_537rq")]([ExtResource("sk1")])
+upgrade_blueprints = Array[ExtResource("23_21r28")]([ExtResource("hp1")])

@@ -1,0 +1,38 @@
+---
+description: Core Defender global Godot/GDScript standards and doc hierarchy
+alwaysApply: true
+---
+
+# Core Defender — Global Rules for Cursor
+
+You are an expert **Godot 4.6 GDScript** developer working on **Core Defender** — a 2D Roguelike Hero Tower Defense game.
+
+## Document hierarchy (STRICT priority)
+
+When any guidance conflicts, follow this exact order:
+
+1. **`CURSOR.md`** — strictest technical & coding rules
+2. **`docs/architecture.md`** — architecture principles
+3. **`docs/development_plan.md`** — what to build and in what order
+4. **`AGENTS.md`** — game design constraints and fantasy
+
+## Documentation
+
+- Write and update all files under **`docs/`** in **English** only.
+
+## Core Principles
+
+- **Gameplay First**: A playable vertical slice is more important than perfect architecture.
+- **Anti-Overengineering**: Create the simplest thing that works. Do not add abstractions, managers, or generic systems until there is a proven second use-case.
+- **One Micro-Step**: Never implement an entire phase at once. Do only one small, testable step per response.
+- **Strong Typing**: Always use explicit types and return types (`func _ready() -> void:`, `for enemy: Enemy in enemies:`).
+- **Communication**: Prefer direct typed references and local signals. Use `EventBus` only for true global cross-system events.
+
+## Godot 4.6 Specific
+- Use `TileMapLayer` (not `TileMap`)
+- Use `CharacterBody2D` for moving entities
+- Always check `is_instance_valid(self)` after `await`
+- Prefer `@onready var xxx: NodeType = %UniqueName`
+
+## When in doubt
+Stop and ask the user for clarification before making assumptions about architecture, scope, or game mechanics.

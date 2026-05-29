@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/EnemyData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"specter_wing"
+display_name = "Specter Wing"
+enemy_type = &"FLYING"
+health = 14
+speed = 105
+damage = 2
+essence_value = 2
+visual_modulate = Color(0.75, 0.85, 1, 1)
+visual_scale = 0.9
+tags = Array[StringName]([&"flying"])

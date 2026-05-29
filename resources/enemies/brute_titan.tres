@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/EnemyData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"brute_titan"
+display_name = "Brute Titan"
+enemy_type = &"TANK"
+health = 45
+speed = 52
+damage = 3
+essence_value = 3
+visual_modulate = Color(0.9, 0.75, 0.7, 1)
+visual_scale = 1.35
+tags = Array[StringName]([&"armored"])

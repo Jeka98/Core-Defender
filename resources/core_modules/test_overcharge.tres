@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://hxugd15wfemn"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_core_speed"]
+script = ExtResource("2_mod")
+stat_name = &"core_attack_speed"
+value = 30.0
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_hero_speed"]
+script = ExtResource("2_mod")
+stat_name = &"hero_attack_speed"
+value = 15.0
+is_percentage = true
+
+[resource]
+script = ExtResource("1_data")
+id = &"test_overcharge"
+display_name = "Overcharge Relay"
+description = "Overclocks Core and Hero weapon cycles. +30% core attack speed, +15% hero attack speed."
+rarity = &"EPIC"
+category = &"OFFENSE"
+tags = Array[StringName]([&"tesla"])
+essence_cost = 55
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_core_speed"), SubResource("mod_hero_speed")])

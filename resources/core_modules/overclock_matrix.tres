@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CoreModuleData" format=3 uid="uid://c2ix5e8kko8p3"]
+
+[ext_resource type="Script" uid="uid://b1xamwgtbgmk6" path="res://resources/core_modules/CoreModuleData.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://exd6oo208aw5" path="res://resources/modifiers/StatModifier.gd" id="2_mod"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2_mod")
+stat_name = &"core_attack_speed"
+value = 12
+is_percentage = true
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("2_mod")
+stat_name = &"hero_attack_speed"
+value = 10
+is_percentage = true
+
+[resource]
+script = ExtResource("1_data")
+id = &"overclock_matrix"
+display_name = "Overclock Matrix"
+description = "Overclocks Core and Hero."
+rarity = &"RARE"
+tags = Array[StringName]([&"overclock", &"utility"])
+visual_tint = Color(1, 0.9, 0.5, 1)
+modifiers = Array[ExtResource("2_mod")]([SubResource("mod_0"), SubResource("mod_1")])

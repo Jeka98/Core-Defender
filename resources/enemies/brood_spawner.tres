@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/EnemyData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"brood_spawner"
+display_name = "Brood Spawner"
+enemy_type = &"SPAWNER"
+health = 28
+speed = 65
+damage = 1
+essence_value = 4
+visual_modulate = Color(0.85, 0.55, 0.9, 1)
+visual_scale = 1.15
+tags = Array[StringName]([&"spawner"])
+spawn_child_enemy_id = &"grunt_swift"
+spawn_interval = 3.5
+spawn_limit = 3

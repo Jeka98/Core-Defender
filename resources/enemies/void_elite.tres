@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/EnemyData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"void_elite"
+display_name = "Void Elite"
+enemy_type = &"NORMAL"
+health = 22
+speed = 88
+damage = 4
+essence_value = 5
+visual_modulate = Color(0.7, 0.55, 1, 1)
+visual_scale = 1.1
+tags = Array[StringName]([&"elite", &"void"])
